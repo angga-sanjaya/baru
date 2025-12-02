@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XL Akrab Info</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+</head>
+<body class="bg-sky-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100">
+  <div class="min-h-screen pb-16">
+    <header class="bg-white dark:bg-gray-800 border-b border-gray-100 dark:border-gray-700 p-2">
+      <div class="flex items-center justify-between">
+        <h5 class="text-xs font-bold text-center"></h5>
+        <button class="flex items-center justify-center w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700">
+          <span class="iconify" data-icon="uil:sun" class="w-5 h-5"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="p-4">
+      <div class="max-w-md mx-auto">
+        <div class="flex items-center justify-center mb-4">
+          <h1 class="text-2xl font-bold text-center">INFO STOK</h1>
+        </div>
+        <div class="text-center text-sm text-gray-700 dark:text-gray-300 mb-4">Last refresh: 12/2/2025, 2:06:38 AM</div>
+
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <!-- Stock cards -->
+          <template id="stock-card">
+            <div class="overflow-hidden border rounded-lg shadow-lg border-blue-600 border-2">
+              <div class="flex text-white font-bold text-center text-md uppercase">
+                <div class="bg-blue-600 flex-1 p-1 flex flex-col items-center justify-center gap-1 text-center">
+                  <div class="text-lg stock-name"></div>
+                  <div class="text-sm stock-count"></div>
+                </div>
+              </div>
+              <div class="p-3 space-y-1">
+                <div class="flex justify-between"><span>Area1</span><span class="area1"></span></div>
+                <div class="flex justify-between"><span>Area2</span><span class="area2"></span></div>
+                <div class="flex justify-between"><span>Area3</span><span class="area3"></span></div>
+                <div class="flex justify-between"><span>Area4</span><span class="area4"></span></div>
+              </div>
+            </div>
+          </template>
+          <div id="stock-grid" class="grid grid-cols-2 gap-4 col-span-2"></div>
+        </div>
+
+        <div class="border-t-2 border-dashed border-gray-300 dark:border-gray-600 my-4"></div>
+        <div class="my-4 text-center">
+          <h2 class="text-lg font-semibold text-yellow-500 animate-pulse">🔥 SEDANG PROMO 🔥</h2>
+          <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">Dapatkan penawaran terbaik sekarang!</p>
+        </div>
+        <div id="promo-grid" class="grid grid-cols-3 gap-2"></div>
+
+        <div class="mt-8">
+          <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden border border-gray-200 dark:border-gray-700">
+            <div class="bg-blue-600 text-white px-4 py-3"><h3 class="font-bold text-lg text-center">🌐 FM</h3></div>
+            <div class="p-4 overflow-x-auto">
+              <table class="w-full table-auto">
+                <thead>
+                  <tr class="bg-gray-100 dark:bg-gray-700">
+                    <th class="px-4 py-2 text-left text-sm font-semibold">Package</th>
+                    <th class="px-4 py-2 text-left text-sm font-semibold">Main Quota</th>
+                    <th class="px-4 py-2 text-left text-sm font-semibold">Bonus</th>
+                  </tr>
+                </thead>
+                <tbody id="fm-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 space-y-6">
+          <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden border border-gray-200 dark:border-gray-700">
+            <div class="bg-blue-600 text-white px-4 py-3 text-center"><h3 class="font-bold text-lg">Flex Max XL - FM75</h3></div>
+            <div class="p-4 space-y-4">
+              <section>
+                <h4 class="font-semibold mb-2">Kuota Utama:</h4>
+                <div class="space-y-2 text-sm">
+                  <div class="flex justify-between items-start"><span class="font-medium min-w-[50px]">Area1:</span><span class="text-right flex-1 ml-2">75GB Nasional</span></div>
+                  <div class="flex justify-between items-start"><span class="font-medium min-w-[50px]">Area2:</span><span class="text-right flex-1 ml-2">75GB Nasional + 6GB Lokal</span></div>
+                  <div class="flex justify-between items-start"><span class="font-medium min-w-[50px]">Area3:</span><span class="text-right flex-1 ml-2">75GB Nasional + 9GB Lokal</span></div>
+                  <div class="flex justify-between items-start"><span class="font-medium min-w-[50px]">Area4:</span><span class="text-right flex-1 ml-2">75GB Nasional + 15GB Lokal</span></div>
+                </div>
+              </section>
+              <section>
+                <h4 class="font-semibold mb-2">Bonus:</h4>
+                <div class="space-y-2 text-sm">
+                  <div class="flex justify-between items-center bg-gray-50 dark:bg-gray-700/50 p-2 rounded"><span class="flex items-center"><span class="iconify mr-1" data-icon="lucide:globe"></span> Kuota utama 6GB</span><span class="text-green-600 font-medium">Gratis</span></div>
+                  <div class="flex justify-between items-center bg-gray-50 dark:bg-gray-700/50 p-2 rounded"><span class="flex items-center"><span class="iconify mr-1" data-icon="lucide:youtube"></span> Kuota YouTube TikTok 9GB</span><span class="text-green-600 font-medium">Gratis</span></div>
+                  <div class="flex justify-between items-center bg-gray-50 dark:bg-gray-700/50 p-2 rounded"><span class="flex items-center"><span class="iconify mr-1" data-icon="lucide:moon"></span> Kuota malam 15GB</span><span class="text-green-600 font-medium">Gratis</span></div>
+                </div>
+              </section>
+              <div class="mt-3 text-xs italic bg-yellow-50 dark:bg-yellow-900/20 p-2 rounded">Bonus Pilih Salah satu di myXL /*848#</div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden border border-gray-200 dark:border-gray-700">
+            <div class="bg-blue-600 text-white px-4 py-3 text-center"><h3 class="font-bold text-lg">Flex Max XXL - FM234</h3></div>
+            <div class="p-4 space-y-4">
+              <section>
+                <h4 class="font-semibold mb-2">Kuota Utama:</h4>
+                <div class="space-y-2 text-sm">
+                  <div class="flex justify-between items-start"><span class="font-medium min-w-[50px]">Area1:</span><span class="text-right flex-1 ml-2">234GB Nasional</span></div>
+                  <div class="flex justify-between items-start"><span class="font-medium min-w-[50px]">Area2:</span><span class="text-right flex-1 ml-2">234GB Nasional + 6GB Lokal</span></div>
+                  <div class="flex justify-between items-start"><span class="font-medium min-w-[50px]">Area3:</span><span class="text-right flex-1 ml-2">234GB Nasional + 21GB Lokal</span></div>
+                  <div class="flex justify-between items-start"><span class="font-medium min-w-[50px]">Area4:</span><span class="text-right flex-1 ml-2">234GB Nasional + 36GB Lokal</span></div>
+                </div>
+              </section>
+              <section>
+                <h4 class="font-semibold mb-2">Bonus:</h4>
+                <div class="space-y-2 text-sm">
+                  <div class="flex justify-between items-center bg-gray-50 dark:bg-gray-700/50 p-2 rounded"><span class="flex items-center"><span class="iconify mr-1" data-icon="lucide:globe"></span> Kuota utama 15GB</span><span class="text-green-600 font-medium">Gratis</span></div>
+                  <div class="flex justify-between items-center bg-gray-50 dark:bg-gray-700/50 p-2 rounded"><span class="flex items-center"><span class="iconify mr-1" data-icon="lucide:youtube"></span> Kuota YouTube TikTok 36GB</span><span class="text-green-600 font-medium">Gratis</span></div>
+                  <div class="flex justify-between items-center bg-gray-50 dark:bg-gray-700/50 p-2 rounded"><span class="flex items-center"><span class="iconify mr-1" data-icon="lucide:moon"></span> Kuota malam 36GB</span><span class="text-green-600 font-medium">Gratis</span></div>
+                </div>
+              </section>
+              <div class="mt-3 text-xs italic bg-yellow-50 dark:bg-yellow-900/20 p-2 rounded">Bonus Pilih Salah satu di myXL /*848#</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-center rounded-lg p-2 mt-8 bg-[#f0f9ff] dark:bg-gray-900">Xl Akrab Copyright © AMP™ 2025</div>
+    </main>
+
+    <nav class="bg-white dark:bg-gray-800 border-t border-gray-100 dark:border-gray-700 w-full fixed bottom-0 left-0">
+      <ul class="flex justify-around">
+        <li><a href="#" class="flex flex-col items-center py-2"><span class="iconify" data-icon="uil:home"></span><span class="text-xs">Stock</span></a></li>
+        <li><a href="#" class="flex flex-col items-center py-2"><span class="iconify" data-icon="uil:map-marker"></span><span class="text-xs">Area</span></a></li>
+        <li><a href="#" class="flex flex-col items-center py-2"><span class="iconify" data-icon="uil:circle"></span><span class="text-xs">Circle</span></a></li>
+        <li><a href="#" class="flex flex-col items-center py-2"><span class="iconify" data-icon="uil:user-circle"></span><span class="text-xs">My XL</span></a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    const stocks = [
+      { name: 'XDA13', stock: 0, areas: ['13GB', '15GB', '20GB', '30GB'] },
+      { name: 'XDA19', stock: 0, areas: ['19GB', '21GB', '26GB', '36GB'] },
+      { name: 'XDA25', stock: 0, areas: ['25GB', '27GB', '32GB', '42GB'] },
+      { name: 'XDA27', stock: 0, areas: ['26GB', '30GB', '44GB', '83GB'] },
+      { name: 'XDA31', stock: 0, areas: ['31GB', '33GB', '38GB', '48GB'] },
+      { name: 'XDA34', stock: 0, areas: ['33GB', '36GB', '47GB', '71GB'] },
+      { name: 'XDA38', stock: 0, areas: ['38GB', '40GB', '45GB', '55GB'] },
+      { name: 'XDA47', stock: 0, areas: ['47GB', '49GB', '54GB', '64GB'] },
+      { name: 'XDA50', stock: 0, areas: ['50GB', '52GB', '57GB', '67GB'] },
+      { name: 'XDA55', stock: 0, areas: ['54GB', '56GB', '61GB', '71GB'] },
+      { name: 'XDA63', stock: 0, areas: ['63GB', '65GB', '70GB', '80GB'] },
+      { name: 'XDA64', stock: 0, areas: ['65GB', '70GB', '83GB', '123GB'] },
+      { name: 'XDA76', stock: 0, areas: ['76GB', '78GB', '83GB', '93GB'] },
+      { name: 'XDA88', stock: 0, areas: ['88GB', '90GB', '95GB', '105GB'] },
+      { name: 'XDA105', stock: 0, areas: ['105GB', '110GB', '123GB', '163GB'] },
+    ];
+
+    const promos = [
+      { name: 'XCLP5', stock: 45, range: '5 GB - 9 GB' },
+      { name: 'XCLP10', stock: 42, range: '10 GB - 14 GB' },
+      { name: 'XCLP15', stock: 36, range: '15 GB - 19 GB' },
+      { name: 'XCLP20', stock: 20, range: '20 GB - 24 GB' },
+      { name: 'XCLP25', stock: 8, range: '25 GB - 29 GB' },
+      { name: 'XCLP30', stock: 6, range: '30 GB - 34 GB' },
+      { name: 'XCLP35', stock: 4, range: '35 GB - 39 GB' },
+      { name: 'XCLP40', stock: 2, range: '40 GB - 44 GB' },
+      { name: 'XCLP45', stock: 5, range: '45 GB - 49 GB' },
+      { name: 'XCLP50', stock: 0, range: '50 GB - 54 GB' },
+      { name: 'XCLP55', stock: 0, range: '55 GB - 59 GB' },
+      { name: 'XCLP60', stock: 0, range: '60 GB - 64 GB' },
+      { name: 'XCLP65', stock: 0, range: '65 GB - 69 GB' },
+      { name: 'XCLP70', stock: 0, range: '70 GB - 74 GB' },
+      { name: 'XCLP75', stock: 0, range: '75 GB - 79 GB' },
+      { name: 'XCLP80', stock: 0, range: '80 GB - 84 GB' },
+      { name: 'XCLP85', stock: 0, range: '85 GB - 89 GB' },
+      { name: 'XCLP90', stock: 0, range: '90 GB - 94 GB' },
+      { name: 'XCLP95', stock: 0, range: '95 GB - 99 GB' },
+      { name: 'XCLP100', stock: 0, range: '100 GB - 104 GB' },
+      { name: 'XCLP105', stock: 0, range: '105 GB - 109 GB' },
+      { name: 'XCLP110', stock: 0, range: '110 GB - 114 GB' },
+      { name: 'XCLP115', stock: 0, range: '115 GB - 119 GB' },
+      { name: 'XCLP120', stock: 0, range: '120 GB - 124 GB' },
+      { name: 'XCLP125', stock: 0, range: '125 GB - 129 GB' },
+    ];
+
+    const fmPackages = [
+      { name: 'FM6', quota: '6Gb Nasional', bonus: ['1Gb Kuota Utama', '1Gb tikok/Yt', '2Gb kota Malam'] },
+      { name: 'FM10', quota: '10Gb Nasional', bonus: ['2Gb Kuota Utama', '3Gb tikok/Yt', '4Gb kota Malam'] },
+      { name: 'FM15', quota: '15Gb Nasional', bonus: ['3Gb Kuota Utama', '4.5Gb tikok/Yt', '6Gb kota Malam'] },
+      { name: 'FM20', quota: '20Gb Nasional', bonus: ['5Gb Kuota Utama', '7.5Gb tikok/Yt', '10Gb kota Malam'] },
+      { name: 'FM25', quota: '25Gb Nasional', bonus: ['6Gb Kuota Utama', '9Gb tikok/Yt', '12Gb kota Malam'] },
+      { name: 'FM32', quota: '32Gb Nasional', bonus: ['8Gb Kuota Utama', '12Gb tikok/Yt', '16Gb kota Malam'] },
+      { name: 'FM36', quota: '36Gb Nasional', bonus: ['9Gb Kuota Utama', '3.5Gb tikok/Yt', '18Gb kota Malam'] },
+    ];
+
+    const stockGrid = document.getElementById('stock-grid');
+    const stockTemplate = document.getElementById('stock-card').content;
+    stocks.forEach(({ name, stock, areas }) => {
+      const node = stockTemplate.cloneNode(true);
+      node.querySelector('.stock-name').textContent = name;
+      node.querySelector('.stock-count').textContent = `stock : ${stock}`;
+      node.querySelector('.area1').textContent = areas[0];
+      node.querySelector('.area2').textContent = areas[1];
+      node.querySelector('.area3').textContent = areas[2];
+      node.querySelector('.area4').textContent = areas[3];
+      stockGrid.appendChild(node);
+    });
+
+    const promoGrid = document.getElementById('promo-grid');
+    promos.forEach(({ name, stock, range }) => {
+      const card = document.createElement('div');
+      card.className = 'bg-green-600 rounded-lg p-4 text-center text-white shadow hover:scale-105 transition-transform';
+      card.innerHTML = `
+        <div class="font-bold text-lg mb-1">${name}</div>
+        <div class="text-sm font-bold mb-2">Stock: <span>${stock}</span></div>
+        <div class="text-xs text-black bg-white rounded px-2 py-1">${range}</div>
+      `;
+      promoGrid.appendChild(card);
+    });
+
+    const fmTable = document.getElementById('fm-table');
+    fmPackages.forEach(pkg => {
+      const row = document.createElement('tr');
+      row.className = 'border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50';
+      row.innerHTML = `
+        <td class="px-4 py-3"><div class="font-medium">${pkg.name}</div></td>
+        <td class="px-4 py-3 text-sm">${pkg.quota}</td>
+        <td class="px-4 py-3">
+          <div class="space-y-1 text-sm">
+            <div class="flex items-center"><span class="iconify w-4 h-4 mr-1" data-icon="lucide:globe"></span> ${pkg.bonus[0]}</div>
+            <div class="flex items-center"><span class="iconify w-4 h-4 mr-1" data-icon="lucide:youtube"></span> ${pkg.bonus[1]}</div>
+            <div class="flex items-center"><span class="iconify w-4 h-4 mr-1" data-icon="lucide:moon"></span> ${pkg.bonus[2]}</div>
+          </div>
+        </td>
+      `;
+      fmTable.appendChild(row);
+    });
+  </script>
+</body>
+</html>
